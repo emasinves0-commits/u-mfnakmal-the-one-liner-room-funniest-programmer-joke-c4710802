@@ -25,6 +25,8 @@ def validate_entry(text):
         raise SystemExit("entry is empty or whitespace-only")
     if len(text) > MAX_CHARS:
         raise SystemExit(f"entry is {len(text)} chars, over the {MAX_CHARS} cap")
+    if not text.isascii():
+        raise SystemExit("entry is not ASCII")
     text.encode("utf-8")
     return text
 
